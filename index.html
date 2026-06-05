@@ -109,7 +109,7 @@ REGRAS: x,y,w,h entre 0 e 1. priority: high/medium/low. complexity: easy/medium/
     if (res.status === 400 || res.status === 401 || msg.includes('API_KEY')) throw new Error('Chave inválida. Verifique em aistudio.google.com/app/apikey');
     if (res.status === 429) throw new Error('Limite de requisições atingido. Aguarde alguns segundos.');
     if (res.status === 503) throw new Error('Serviço temporariamente indisponível. Tente novamente.');
-    throw new Error('Erro Gemini (' + res.status + '): ' + msg);
+    throw new Error('Erro ' + res.status + ' — ' + JSON.stringify(err));
   }
 
   const data = await res.json();
